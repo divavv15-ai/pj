@@ -1,0 +1,118 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#07111d">
+  <title>Send an Enquiry | ProJenius</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&amp;family=DM+Serif+Display&amp;family=Manrope:wght@400;500;600;700;800&amp;display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="styles.css?v=20261223-original-refresh">
+</head>
+<body>
+  <!-- START: class announcement -->
+  <div class="announcement">
+    <!-- START: class pulse -->
+    <span class="pulse"></span>
+    <!-- END: class pulse -->
+    ProJenius Innovation Technology
+    <!-- START: class announce-sep -->
+    <span class="announce-sep">·</span>
+    <!-- END: class announce-sep -->
+    Innovate. Build. Deliver.
+    <a href="inquiry.html">Let’s talk ↗</a>
+  </div>
+  <!-- END: class announcement -->
+
+  <!-- START: class site-header -->
+  <header class="site-header">
+    <!-- START: class brand -->
+    <a href="index.html" class="brand">
+      <!-- START: class site-logo -->
+      <img class="site-logo" src="logo.svg" alt="ProJenius Innovation Technology">
+      <!-- END: class site-logo -->
+    </a>
+    <!-- END: class brand -->
+    <!-- START: class menu-toggle -->
+    <button class="menu-toggle" aria-label="Open menu" aria-expanded="false"><span></span><span></span></button>
+    <!-- END: class menu-toggle -->
+    <!-- START: class navigation -->
+    <nav class="navigation">
+      <a href="index.html">Home</a>
+      <a href="about.html">About</a>
+      <a href="solutions.html">Solutions</a>
+      <a href="learning.html">Learning</a>
+      <a href="projects.html">Projects</a>
+      <a href="insights.html">Insights</a>
+    </nav>
+    <!-- END: class navigation -->
+    <!-- START: classes button, button-small -->
+    <a class="button button-small" href="contact.html">Contact us <span>↗</span></a>
+    <!-- END: classes button, button-small -->
+  </header>
+  <!-- END: class site-header -->
+
+  <!-- START: class inquiry-page -->
+  <main class="inquiry-page">
+    <!-- START: class inquiry-intro -->
+    <section class="inquiry-intro">
+      <!-- START: class eyebrow -->
+      <div class="eyebrow">START A CONVERSATION</div>
+      <!-- END: class eyebrow -->
+      <h1>What can we <span>help with?</span></h1>
+      <p>Share a little about yourself and what you would like to clarify. Your email app will open with your message addressed to our team.</p>
+    </section>
+    <!-- END: class inquiry-intro -->
+
+    <!-- START: class inquiry-form -->
+    <form class="inquiry-form" data-inquiry-form>
+      <!-- START: class form-row -->
+      <div class="form-row">
+        <!-- START: class form-field -->
+        <label class="form-field">
+          <span>Your name</span>
+          <input type="text" name="visitorName" autocomplete="name" placeholder="Enter your name" required>
+        </label>
+        <!-- END: class form-field -->
+        <!-- START: class form-field -->
+        <label class="form-field">
+          <span>Your email</span>
+          <input type="email" name="visitorEmail" autocomplete="email" placeholder="you@example.com" required>
+        </label>
+        <!-- END: class form-field -->
+      </div>
+      <!-- END: class form-row -->
+      <!-- START: class form-field -->
+      <label class="form-field">
+        <span>What would you like to clarify?</span>
+        <select name="topic" required>
+          <option value="" disabled selected>Select a topic</option>
+          <option>Software and product development</option>
+          <option>IoT and embedded systems</option>
+          <option>Courses and internships</option>
+          <option>Workshops and training</option>
+          <option>Something else</option>
+        </select>
+      </label>
+      <!-- END: class form-field -->
+      <!-- START: class form-field -->
+      <label class="form-field">
+        <span>Your message</span>
+        <textarea name="visitorMessage" rows="6" placeholder="Tell us what you would like to ask…" required></textarea>
+      </label>
+      <!-- END: class form-field -->
+      <!-- START: classes button, inquiry-submit -->
+      <button class="button inquiry-submit" type="submit">Continue to email <span>↗</span></button>
+      <!-- END: classes button, inquiry-submit -->
+      <!-- START: class form-note -->
+      <p class="form-note">This opens a prefilled message in your email app. You can review it and press Send there.</p>
+      <!-- END: class form-note -->
+    </form>
+    <!-- END: class inquiry-form -->
+  </main>
+  <!-- END: class inquiry-page -->
+
+  <script src="script.js?v=20261223-original-refresh"></script>
+</body>
+</html>
