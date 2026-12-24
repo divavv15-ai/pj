@@ -3,16 +3,30 @@ const menuButton = document.querySelector('.menu-toggle');
 
 // START: shared ProJenius navigation for every public page.
 if (navigation) {
+  const siteBaseUrl = new URL('.', document.currentScript?.src || window.location.href);
+  const navUrl = path => new URL(path, siteBaseUrl).href;
   navigation.innerHTML = `
-    <a href="index.html">Home</a>
-    <a href="about/index.html">About</a>
-    <div class="nav-dropdown"><button class="nav-dropdown__toggle" type="button" aria-expanded="false">Solutions <span aria-hidden="true">⌄</span></button><div class="nav-dropdown__menu"><a href="services/index.html">All services</a><a href="services/development/index.html">Software Development</a><a href="services/hardware-embedded-systems/index.html">Hardware &amp; Embedded Systems</a><a href="services/pcb-design-fabrication/index.html">PCB Design &amp; Fabrication</a><a href="services/rapid-prototyping/index.html">Rapid Prototyping</a></div></div>
-    <div class="nav-dropdown"><button class="nav-dropdown__toggle" type="button" aria-expanded="false">Learning <span aria-hidden="true">⌄</span></button><div class="nav-dropdown__menu"><a href="learning.html">Learning &amp; Development</a><a href="services/courses/index.html">Courses</a><a href="services/internship/index.html">Internships</a><a href="workshop/index.html">Workshops</a><a href="services/career-guidance/index.html">Career Guidance</a></div></div>
-    <a href="products/index.html">Products</a>
-    <a href="projects.html">Projects</a>
-    <a href="startup-and-innovation/index.html">Startup</a>
-    <a href="news-insights/index.html">Insights</a>
-    <a href="contact/index.html">Contact</a>`;
+    <a href="${navUrl('index.html')}">Home</a>
+    <a href="${navUrl('about/index.html')}">About</a>
+    <div class="nav-dropdown"><button class="nav-dropdown__toggle" type="button" aria-expanded="false">Solutions <span aria-hidden="true">⌄</span></button><div class="nav-dropdown__menu"><a href="${navUrl('services/index.html')}">All services</a><a href="${navUrl('services/development/index.html')}">Software Development</a><a href="${navUrl('services/hardware-embedded-systems/index.html')}">Hardware &amp; Embedded Systems</a><a href="${navUrl('services/pcb-design-fabrication/index.html')}">PCB Design &amp; Fabrication</a><a href="${navUrl('services/rapid-prototyping/index.html')}">Rapid Prototyping</a></div></div>
+    <div class="nav-dropdown"><button class="nav-dropdown__toggle" type="button" aria-expanded="false">Learning <span aria-hidden="true">⌄</span></button><div class="nav-dropdown__menu"><a href="${navUrl('learning.html')}">Learning &amp; Development</a><a href="${navUrl('services/courses/index.html')}">Courses</a><a href="${navUrl('services/internship/index.html')}">Internships</a><a href="${navUrl('workshop/index.html')}">Workshops</a><a href="${navUrl('services/career-guidance/index.html')}">Career Guidance</a></div></div>
+    <a href="${navUrl('products/index.html')}">Products</a>
+    <a href="${navUrl('projects.html')}">Projects</a>
+    <a href="${navUrl('startup-and-innovation/index.html')}">Startup</a>
+    <a href="${navUrl('news-insights/index.html')}">Insights</a>
+    <a href="${navUrl('contact/index.html')}">Contact</a>`;
+
+  const currentPath = new URL(window.location.href).pathname.replace(/\/$/, '/index.html');
+  navigation.querySelectorAll('a').forEach(link => {
+    if (new URL(link.href).pathname === currentPath) {
+      link.classList.add('active');
+      link.setAttribute('aria-current', 'page');
+    }
+  });
+  navigation.querySelectorAll('.nav-dropdown').forEach(dropdown => {
+    const isCurrent = [...dropdown.querySelectorAll('a')].some(link => new URL(link.href).pathname === currentPath);
+    if (isCurrent) dropdown.querySelector('.nav-dropdown__toggle')?.classList.add('active');
+  });
 }
 // END: shared ProJenius navigation for every public page.
 

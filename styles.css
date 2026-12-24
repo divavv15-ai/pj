@@ -4851,3 +4851,55 @@ body {
   /* END: respect reduced-motion preferences in animated sections. */
 }
 /* END: compact layout for startup tabs on mobile and reduced-motion settings. */
+
+/* START: original ProJenius utility bar and full-width navigation proportions. */
+.announcement {
+  min-height:42px;
+  height:42px;
+  gap:11px;
+  font-size:13px;
+  letter-spacing:0;
+}
+.site-header {
+  width:min(1720px,calc(100% - 48px));
+  height:98px;
+  gap:clamp(18px,2vw,38px);
+}
+.site-header .site-logo { width:215px; }
+.site-header .navigation {
+  flex:1 1 auto;
+  justify-content:center;
+  gap:clamp(18px,1.8vw,35px);
+  font-size:16px;
+  white-space:nowrap;
+}
+.site-header>.button-small {
+  flex:0 0 auto;
+  min-height:60px;
+  padding:0 30px;
+  gap:24px;
+  border-radius:12px;
+  font-size:16px;
+}
+.site-header .navigation a.active,
+.site-header .nav-dropdown__toggle.active { color:var(--pjds-accent); }
+/* END: original ProJenius utility bar and full-width navigation proportions. */
+
+/* START: original ProJenius tablet and mobile navigation sizing. */
+@media(max-width:1240px) and (min-width:1051px) {
+  .site-header { width:calc(100% - 40px); gap:14px; }
+  .site-header .site-logo { width:185px; }
+  .site-header .navigation { gap:clamp(12px,1.4vw,18px); font-size:14px; }
+  .site-header>.button-small { min-height:52px; padding:0 20px; font-size:14px; }
+}
+@media(max-width:1050px) {
+  .site-header { width:calc(100% - 40px); height:82px; }
+  .site-header .navigation { flex:none; }
+}
+@media(max-width:650px) {
+  .announcement { min-height:36px; height:36px; font-size:11px; }
+  .site-header { height:72px; gap:10px; }
+  .site-header .site-logo { width:min(190px,42vw); }
+  .site-header>.button-small { min-height:42px; padding:0 12px; gap:8px; font-size:12px; }
+}
+/* END: original ProJenius tablet and mobile navigation sizing. */
