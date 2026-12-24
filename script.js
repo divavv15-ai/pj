@@ -41,6 +41,30 @@ navigation?.querySelectorAll('a').forEach(link => {
     menuButton?.setAttribute('aria-expanded', 'false');
   });
 });
+
+// START: accessible click controls for the Solutions and Learning navigation menus.
+navigation?.querySelectorAll('.nav-dropdown__toggle').forEach(toggle => {
+  toggle.addEventListener('click', () => {
+    const dropdown = toggle.closest('.nav-dropdown');
+    const isOpening = !dropdown.classList.contains('open');
+    navigation.querySelectorAll('.nav-dropdown').forEach(item => {
+      item.classList.remove('open');
+      item.querySelector('.nav-dropdown__toggle')?.setAttribute('aria-expanded', 'false');
+    });
+    if (isOpening) {
+      dropdown.classList.add('open');
+      toggle.setAttribute('aria-expanded', 'true');
+    }
+  });
+});
+document.addEventListener('keydown', event => {
+  if (event.key !== 'Escape') return;
+  navigation?.querySelectorAll('.nav-dropdown.open').forEach(dropdown => {
+    dropdown.classList.remove('open');
+    dropdown.querySelector('.nav-dropdown__toggle')?.setAttribute('aria-expanded', 'false');
+  });
+});
+// END: accessible click controls for the Solutions and Learning navigation menus.
 // START: show the navbar for five seconds after upward scrolling.
 const scrollHeader = document.querySelector('.site-header');
 let navbarHideTimer = null;
