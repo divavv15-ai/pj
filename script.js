@@ -1,18 +1,32 @@
-const menuButton = document.querySelector('.menu-toggle');
 const navigation = document.querySelector('.navigation');
+const menuButton = document.querySelector('.menu-toggle');
 
-menuButton.addEventListener('click', () => {
+// START: shared ProJenius navigation for every public page.
+if (navigation) {
+  navigation.innerHTML = `
+    <a href="index.html">Home</a>
+    <a href="about/index.html">About</a>
+    <div class="nav-dropdown"><button class="nav-dropdown__toggle" type="button" aria-expanded="false">Solutions <span aria-hidden="true">⌄</span></button><div class="nav-dropdown__menu"><a href="services/index.html">All services</a><a href="services/development/index.html">Software Development</a><a href="services/hardware-embedded-systems/index.html">Hardware &amp; Embedded Systems</a><a href="services/pcb-design-fabrication/index.html">PCB Design &amp; Fabrication</a><a href="services/rapid-prototyping/index.html">Rapid Prototyping</a></div></div>
+    <div class="nav-dropdown"><button class="nav-dropdown__toggle" type="button" aria-expanded="false">Learning <span aria-hidden="true">⌄</span></button><div class="nav-dropdown__menu"><a href="learning.html">Learning &amp; Development</a><a href="services/courses/index.html">Courses</a><a href="services/internship/index.html">Internships</a><a href="workshop/index.html">Workshops</a><a href="services/career-guidance/index.html">Career Guidance</a></div></div>
+    <a href="products/index.html">Products</a>
+    <a href="projects.html">Projects</a>
+    <a href="startup-and-innovation/index.html">Startup</a>
+    <a href="news-insights/index.html">Insights</a>
+    <a href="contact/index.html">Contact</a>`;
+}
+// END: shared ProJenius navigation for every public page.
+
+menuButton?.addEventListener('click', () => {
   const open = navigation.classList.toggle('open');
   menuButton.setAttribute('aria-expanded', String(open));
 });
 
-navigation.querySelectorAll('a').forEach(link => {
+navigation?.querySelectorAll('a').forEach(link => {
   link.addEventListener('click', () => {
     navigation.classList.remove('open');
-    menuButton.setAttribute('aria-expanded', 'false');
+    menuButton?.setAttribute('aria-expanded', 'false');
   });
 });
-
 const products = [
   {
     category: 'SMARTER AGRICULTURE',
