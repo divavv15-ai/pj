@@ -4604,3 +4604,22 @@ body {
   }
 }
 /* END: reduced-motion navbar fallback. */
+
+/* START: continuous navy page background at the hero, footer, and scroll edges. */
+:root {
+  --pjds-bg-deep:#0c2340;
+}
+html {
+  background:#071426;
+  background-image:none;
+}
+body {
+  background:#071426;
+}
+.hero,.page-hero,.expanded-hero {
+  background-color:#071426;
+}
+.footer,.expanded-footer {
+  background-color:#0c2340;
+}
+/* END: continuous navy page background at the hero, footer, and scroll edges. */
