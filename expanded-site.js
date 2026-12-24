@@ -81,6 +81,7 @@ const expandedPages = {
     lead:'Product development support for early ideas, founders, and teams that need help turning a problem into a tested solution.',
     image:'WhoWeAre_1-IOJVProz.webp',alt:'ProJenius team supporting product innovation',
     intro:'Start with the problem and the people affected. ProJenius can help shape the idea, explore the product, and plan the technology needed to build it.',
+    stageTabs:[['Your idea','Start with an early concept, a product idea, or a problem.'],['The problem','Understand who needs the solution and why.'],['Connections','Bring product, technology, and mentor support together.'],['Prototype','Build and test a practical first version.'],['Complete product','Refine the product toward real-world use.']],
     sections:[{title:'Support across the journey',items:[['Clarify the idea','Understand the problem, user, and intended outcome.'],['Explore feasibility','Review the technology, risks, and constraints.'],['Build a prototype','Develop electronics, software, and product form.'],['Prepare the next stage','Plan testing, refinement, and a route toward launch.']]},{title:'Product pathways',steps:['Problem and user discovery.','Product requirements and concept.','Prototype, PCB, software, and embedded development.','Testing, iteration, and launch planning.']}],faq:[['Do I need a complete business plan?','No. Bring the idea or problem you want to solve; the first conversation can help shape the next step.']]
   },
   products: {
@@ -142,31 +143,81 @@ function renderExpandedPage(root) {
   const products = page.productCards ? `<section class="expanded-section"><div class="expanded-section__heading"><p class="eyebrow">PRODUCTS</p><h2>Products on this page</h2></div><div class="expanded-grid">${page.productCards.map(([title,text,image])=>expandedCard([title,text,image])).join('')}</div></section>` : '';
   const courses = page.courseCards ? `<section class="expanded-section"><div class="expanded-section__heading"><p class="eyebrow">LEARN BY DOING</p><h2>Find a learning path</h2><label class="expanded-search"><span>Search courses</span><input type="search" placeholder="Search by course or skill" data-course-search></label><div class="expanded-filters"><button type="button" class="is-active" data-course-filter="all">All</button>${['Software','AI','IoT','Product','Career'].map(name=>`<button type="button" data-course-filter="${name}">${name}</button>`).join('')}</div></div><div class="expanded-grid">${page.courseCards.map(([title,text,category])=>`<article class="expanded-card" data-course-card data-category="${category.toLowerCase()}"><div class="expanded-card__body"><span class="expanded-kicker">${category}</span><h3>${title}</h3><p>${text}</p><a class="expanded-arrow" href="contact.html">Ask about this course ↗</a></div></article>`).join('')}</div></section>` : '';
   const news = page.newsCards ? `<section class="expanded-section"><div class="expanded-section__heading"><p class="eyebrow">UPDATES</p><h2>News and insights</h2><label class="expanded-search"><span>Search updates</span><input type="search" placeholder="Search by title or topic" data-news-search></label><div class="expanded-filters"><button type="button" class="is-active" data-news-filter="all">All updates</button>${[...new Set(page.newsCards.map(item=>item[1]))].map(name=>`<button type="button" data-news-filter="${name.toLowerCase()}">${name}</button>`).join('')}</div></div><div class="expanded-grid">${page.newsCards.map(([title,category,image])=>`<article class="expanded-card" data-news-card data-category="${category.toLowerCase()}"><img src="assets/projenius/${image}" alt="${expandedEscape(title)}" loading="lazy"><div class="expanded-card__body"><span class="expanded-kicker">${category}</span><h3>${title}</h3><a class="expanded-arrow" href="contact.html">Ask about this update ↗</a></div></article>`).join('')}</div></section>` : '';
-  const magazine = page.magazinePages ? `<section class="expanded-section"><div class="expanded-section__heading"><p class="eyebrow">PROJENIUS PUBLICATION</p><h2>ProJenius Magazine</h2><a class="expanded-arrow" href="assets/projenius/OurMagazine-B0bjbhqg.pdf" target="_blank" rel="noopener noreferrer">Open the 25-page magazine ↗</a></div><div class="expanded-magazine"><button type="button" data-magazine-step="-1" aria-label="Previous magazine page">←</button><figure><img data-magazine-viewer src="assets/projenius/${page.magazinePages[0]}" alt="ProJenius Magazine page 1"><figcaption data-magazine-count>Page 1 of ${page.magazinePages.length}</figcaption></figure><button type="button" data-magazine-step="1" aria-label="Next magazine page">→</button></div><input class="expanded-magazine__range" type="range" min="1" max="${page.magazinePages.length}" value="1" aria-label="Choose magazine page" data-magazine-range></section>` : '';  const gallery = page.gallery ? `<section class="expanded-section"><div class="expanded-section__heading"><p class="eyebrow">IN ACTION</p><h2>${expandedEscape(page.galleryTitle || "Photo gallery")}</h2></div><div class="expanded-gallery">${page.gallery.map((image,index)=>`<button type="button" class="expanded-gallery__item" data-gallery-image="assets/projenius/${image}" aria-label="View workshop photo ${index+1}"><img src="assets/projenius/${image}" alt="ProJenius workshop photo ${index+1}" loading="lazy"></button>`).join('')}</div></section>` : '';
+  const stageTabs = page.stageTabs ? `<section class="expanded-section expanded-stage-section"><div class="expanded-section__heading"><p class="eyebrow">STARTUP PATHWAYS</p><h2>Support stages</h2></div><div class="expanded-stage-tabs" role="tablist" aria-label="Startup support stages">${page.stageTabs.map(([title],index)=>`<button type="button" class="expanded-stage-tab${index===0?' is-active':''}" id="expanded-stage-tab-${index}" role="tab" aria-selected="${index===0}" aria-controls="expanded-stage-panel" data-stage-index="${index}"><span>0${index+1}</span>${title}</button>`).join('')}</div><div class="expanded-stage-panel" id="expanded-stage-panel" role="tabpanel" aria-labelledby="expanded-stage-tab-0"><span class="expanded-kicker">STAGE 01</span><h3>${page.stageTabs[0][0]}</h3><p>${page.stageTabs[0][1]}</p></div></section>` : '';  const magazine = page.magazinePages ? `<section class="expanded-section"><div class="expanded-section__heading"><p class="eyebrow">PROJENIUS PUBLICATION</p><h2>ProJenius Magazine</h2><a class="expanded-arrow" href="assets/projenius/OurMagazine-B0bjbhqg.pdf" target="_blank" rel="noopener noreferrer">Open the 25-page magazine ↗</a></div><div class="expanded-magazine"><button type="button" data-magazine-step="-1" aria-label="Previous magazine page">←</button><figure><img data-magazine-viewer src="assets/projenius/${page.magazinePages[0]}" alt="ProJenius Magazine page 1"><figcaption data-magazine-count>Page 1 of ${page.magazinePages.length}</figcaption></figure><button type="button" data-magazine-step="1" aria-label="Next magazine page">→</button></div><input class="expanded-magazine__range" type="range" min="1" max="${page.magazinePages.length}" value="1" aria-label="Choose magazine page" data-magazine-range></section>` : '';  const gallery = page.gallery ? `<section class="expanded-section"><div class="expanded-section__heading"><p class="eyebrow">IN ACTION</p><h2>${expandedEscape(page.galleryTitle || "Photo gallery")}</h2></div><div class="expanded-gallery">${page.gallery.map((image,index)=>`<button type="button" class="expanded-gallery__item" data-gallery-image="assets/projenius/${image}" aria-label="View workshop photo ${index+1}"><img src="assets/projenius/${image}" alt="ProJenius workshop photo ${index+1}" loading="lazy"></button>`).join('')}</div></section>` : '';
   const form = page.form ? `<section class="expanded-section" id="page-form"><div class="expanded-section__heading"><p class="eyebrow">LET US KNOW</p><h2>Tell us what you need</h2><p class="expanded-hero__lead">Your message opens as a draft addressed to your email. Review it and press Send.</p></div><form class="inquiry-form" data-inquiry-form><div class="form-row"><label class="form-field"><span>Your name</span><input name="visitorName" autocomplete="name" required></label><label class="form-field"><span>Your email</span><input type="email" name="visitorEmail" autocomplete="email" required></label></div><label class="form-field"><span>What would you like to discuss?</span><select name="topic" required><option value="" disabled selected>Choose a topic</option><option>Software and product development</option><option>Hardware, IoT, or PCB</option><option>Courses and internships</option><option>Workshop or career guidance</option><option>Startup and incubation</option><option>Newsletter updates</option><option>Something else</option></select></label><label class="form-field"><span>Your message</span><textarea name="visitorMessage" rows="5" required></textarea></label><button class="button" type="submit">Continue to Gmail <span aria-hidden="true">↗</span></button></form></section>` : '';
   const faq = page.faq ? `<section class="expanded-section"><div class="expanded-section__heading"><p class="eyebrow">QUESTIONS</p><h2>Frequently asked questions</h2></div><div class="expanded-faq">${page.faq.map(([question,answer])=>`<details><summary>${expandedEscape(question)}</summary><p>${expandedEscape(answer)}</p></details>`).join('')}</div></section>` : '';
   const callout = page.form ? '' : `<section class="expanded-cta"><p class="eyebrow">LET US BUILD TOGETHER</p><h2>Have a question or an idea?</h2><p>Tell us what you are working on and we will help you choose a next step.</p><a class="button" href="contact.html">Contact ProJenius <span aria-hidden="true">↗</span></a></section>`;
-  root.innerHTML = `<div class="announcement"><span class="pulse"></span> ProJenius Innovation Technology <span class="announce-sep">·</span> From idea to working product <a href="contact.html">Let us talk ↗</a></div><header class="site-header"><a href="index.html" class="brand" aria-label="ProJenius home"><img class="site-logo" src="logo.svg" alt="ProJenius Innovation Technology"></a><button class="menu-toggle" aria-label="Open menu" aria-expanded="false"><span></span><span></span></button><nav class="navigation" aria-label="Main navigation"></nav><a class="button button-small" href="contact.html">Contact us <span aria-hidden="true">↗</span></a></header><main class="expanded-page">${hero}${intro}${courses}${products}${news}${sections}${magazine}${gallery}${form}${faq}${callout}</main><footer class="expanded-footer"><div><a href="index.html" class="brand"><img class="site-logo" src="logo.svg" alt="ProJenius Innovation Technology"></a><p>Technology, product development, and practical learning.</p></div><div><h2>Explore</h2><a href="about.html">About</a><a href="solutions.html">Services</a><a href="products/index.html">Products</a><a href="news-insights/index.html">News and insights</a></div><div><h2>Learning</h2><a href="services/courses/index.html">Courses</a><a href="services/internship/index.html">Internships</a><a href="workshop/index.html">Workshops</a><a href="services/career-guidance/index.html">Career guidance</a></div><div><h2>Contact</h2><a href="tel:+917339600429">7339600429</a><a href="mailto:divavv15@gmail.com">divavv15@gmail.com</a><a href="terms/index.html">Terms</a><a href="privacy-policy/index.html">Privacy</a><a href="cookie-policy/index.html">Cookies</a></div></footer><div class="expanded-lightbox" data-expanded-lightbox hidden><button type="button" aria-label="Close image">×</button><img alt=""></div>`;
+  root.innerHTML = `<div class="announcement"><span class="pulse"></span> ProJenius Innovation Technology <span class="announce-sep">·</span> From idea to working product <a href="contact.html">Let us talk ↗</a></div><header class="site-header"><a href="index.html" class="brand" aria-label="ProJenius home"><img class="site-logo" src="logo.svg" alt="ProJenius Innovation Technology"></a><button class="menu-toggle" aria-label="Open menu" aria-expanded="false"><span></span><span></span></button><nav class="navigation" aria-label="Main navigation"></nav><a class="button button-small" href="contact.html">Contact us <span aria-hidden="true">↗</span></a></header><main class="expanded-page">${hero}${intro}${courses}${products}${news}${stageTabs}${sections}${magazine}${gallery}${form}${faq}${callout}</main><footer class="expanded-footer"><div><a href="index.html" class="brand"><img class="site-logo" src="logo.svg" alt="ProJenius Innovation Technology"></a><p>Technology, product development, and practical learning.</p></div><div><h2>Explore</h2><a href="about.html">About</a><a href="solutions.html">Services</a><a href="products/index.html">Products</a><a href="news-insights/index.html">News and insights</a></div><div><h2>Learning</h2><a href="services/courses/index.html">Courses</a><a href="services/internship/index.html">Internships</a><a href="workshop/index.html">Workshops</a><a href="services/career-guidance/index.html">Career guidance</a></div><div><h2>Contact</h2><a href="tel:+917339600429">7339600429</a><a href="mailto:divavv15@gmail.com">divavv15@gmail.com</a><a href="terms/index.html">Terms</a><a href="privacy-policy/index.html">Privacy</a><a href="cookie-policy/index.html">Cookies</a></div></footer><div class="expanded-lightbox" data-expanded-lightbox hidden><button type="button" aria-label="Close image">×</button><img alt=""></div>`;
   document.querySelectorAll('[data-course-filter]').forEach(button=>button.addEventListener('click',()=>filterExpandedCards('course',button.dataset.courseFilter,button)));
   document.querySelector('[data-course-search]')?.addEventListener('input',event=>filterExpandedCards('course',document.querySelector('[data-course-filter].is-active')?.dataset.courseFilter||'all',null,event.target.value));
   document.querySelectorAll('[data-news-filter]').forEach(button=>button.addEventListener('click',()=>filterExpandedCards('news',button.dataset.newsFilter,button)));
   document.querySelector('[data-news-search]')?.addEventListener('input',event=>filterExpandedCards('news',document.querySelector('[data-news-filter].is-active')?.dataset.newsFilter||'all',null,event.target.value));
+  if (page.stageTabs) initializeStartupStageTabs(page.stageTabs);
   if (page.magazinePages) {
     let magazineIndex = 0;
     const magazineImage = document.querySelector('[data-magazine-viewer]');
     const magazineCount = document.querySelector('[data-magazine-count]');
     const magazineRange = document.querySelector('[data-magazine-range]');
-    const showMagazinePage = index => {
-      magazineIndex = (index + page.magazinePages.length) % page.magazinePages.length;
-      magazineImage.src = `assets/projenius/${page.magazinePages[magazineIndex]}`;
-      magazineImage.alt = `ProJenius Magazine page ${magazineIndex + 1}`;
-      magazineCount.textContent = `Page ${magazineIndex + 1} of ${page.magazinePages.length}`;
-      magazineRange.value = String(magazineIndex + 1);
+    const showMagazinePage = (index, direction = 1) => {
+      const nextIndex = (index + page.magazinePages.length) % page.magazinePages.length;
+      if (nextIndex === magazineIndex) return;
+      magazineImage.classList.remove('magazine-turn-next', 'magazine-turn-prev');
+      if (!window.matchMedia?.('(prefers-reduced-motion: reduce)').matches) {
+        magazineImage.classList.add(direction < 0 ? 'magazine-turn-prev' : 'magazine-turn-next');
+      }
+      window.setTimeout(() => {
+        magazineIndex = nextIndex;
+        magazineImage.src = `assets/projenius/${page.magazinePages[magazineIndex]}`;
+        magazineImage.alt = `ProJenius Magazine page ${magazineIndex + 1}`;
+        magazineCount.textContent = `Page ${magazineIndex + 1} of ${page.magazinePages.length}`;
+        magazineRange.value = String(magazineIndex + 1);
+        magazineImage.classList.remove('magazine-turn-next', 'magazine-turn-prev');
+      }, window.matchMedia?.('(prefers-reduced-motion: reduce)').matches ? 0 : 220);
     };
-    document.querySelectorAll('[data-magazine-step]').forEach(button => button.addEventListener('click', () => showMagazinePage(magazineIndex + Number(button.dataset.magazineStep))));
-    magazineRange.addEventListener('input', () => showMagazinePage(Number(magazineRange.value) - 1));
+    document.querySelectorAll('[data-magazine-step]').forEach(button => button.addEventListener('click', () => {
+      const direction = Number(button.dataset.magazineStep);
+      showMagazinePage(magazineIndex + direction, direction);
+    }));
+    magazineRange.addEventListener('input', () => {
+      const nextIndex = Number(magazineRange.value) - 1;
+      showMagazinePage(nextIndex, nextIndex < magazineIndex ? -1 : 1);
+    });
   }  document.querySelectorAll('[data-gallery-image]').forEach(button=>button.addEventListener('click',()=>{const lightbox=document.querySelector('[data-expanded-lightbox]');lightbox.querySelector('img').src=button.dataset.galleryImage;lightbox.hidden=false;}));
   const lightbox=document.querySelector('[data-expanded-lightbox]');lightbox?.querySelector('button')?.addEventListener('click',()=>lightbox.hidden=true);lightbox?.addEventListener('click',event=>{if(event.target===lightbox)lightbox.hidden=true;});
+}
+function initializeStartupStageTabs(stages) {
+  const tabs = [...document.querySelectorAll('[data-stage-index]')];
+  const panel = document.querySelector('.expanded-stage-panel');
+  if (!tabs.length || !panel) return;
+  let activeIndex = 0;
+  let timer = null;
+  const activate = index => {
+    activeIndex = (index + stages.length) % stages.length;
+    tabs.forEach((tab, tabIndex) => {
+      const active = tabIndex === activeIndex;
+      tab.classList.toggle('is-active', active);
+      tab.setAttribute('aria-selected', String(active));
+      tab.setAttribute('tabindex', active ? '0' : '-1');
+    });
+    panel.classList.add('is-transitioning');
+    window.setTimeout(() => {
+      panel.setAttribute('aria-labelledby', `expanded-stage-tab-${activeIndex}`);
+      panel.innerHTML = `<span class="expanded-kicker">STAGE ${String(activeIndex + 1).padStart(2,'0')}</span><h3>${stages[activeIndex][0]}</h3><p>${stages[activeIndex][1]}</p>`;
+      panel.classList.remove('is-transitioning');
+    }, 180);
+  };
+  tabs.forEach((tab,index) => tab.addEventListener('click', () => activate(index)));
+  const start = () => {
+    if (window.matchMedia?.('(prefers-reduced-motion: reduce)').matches || timer) return;
+    timer = window.setInterval(() => activate(activeIndex + 1), 6500);
+  };
+  const stop = () => { window.clearInterval(timer); timer = null; };
+  const section = panel.closest('.expanded-section');
+  section.addEventListener('mouseenter', stop);
+  section.addEventListener('mouseleave', start);
+  section.addEventListener('focusin', stop);
+  section.addEventListener('focusout', event => { if (!section.contains(event.relatedTarget)) start(); });
+  start();
 }
 function filterExpandedCards(type,filter,button,query='') {
   if(button){const selector=type==='course'?'[data-course-filter]':'[data-news-filter]';document.querySelectorAll(selector).forEach(item=>item.classList.toggle('is-active',item===button));}

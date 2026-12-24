@@ -4731,3 +4731,123 @@ body {
   }
 }
 /* END: reduced-motion behavior for reveal and carousel transitions. */
+
+/* START: animated startup stage tabs and their timed progress indicator. */
+/* START: .expanded-stage-tabs class. */
+.expanded-stage-tabs {
+  display:grid;
+  grid-template-columns:repeat(5,minmax(0,1fr));
+  gap:10px;
+  margin:0 0 16px;
+}
+/* END: .expanded-stage-tabs class. */
+/* START: .expanded-stage-tab class. */
+.expanded-stage-tab {
+  position:relative;
+  display:flex;
+  min-height:66px;
+  align-items:center;
+  gap:12px;
+  overflow:hidden;
+  padding:13px 15px;
+  border:1px solid var(--pjds-border);
+  border-radius:12px;
+  background:var(--pjds-surface);
+  color:var(--pjds-text-muted);
+  font:600 14px/1.3 var(--pjds-font-body);
+  text-align:left;
+  cursor:pointer;
+  transition:color .2s ease,border-color .2s ease,background-color .2s ease,transform .2s ease;
+}
+/* END: .expanded-stage-tab class. */
+/* START: .expanded-stage-tab span element. */
+.expanded-stage-tab span { color:var(--pjds-accent); font-size:12px; }
+/* END: .expanded-stage-tab span element. */
+/* START: .expanded-stage-tab hover state. */
+.expanded-stage-tab:hover { transform:translateY(-2px); border-color:var(--pjds-accent); color:var(--pjds-text); }
+/* END: .expanded-stage-tab hover state. */
+/* START: active .expanded-stage-tab state. */
+.expanded-stage-tab.is-active { border-color:#20c8f580; background:#102b48; color:var(--pjds-text); }
+/* END: active .expanded-stage-tab state. */
+/* START: active .expanded-stage-tab timer bar. */
+.expanded-stage-tab.is-active::after {
+  position:absolute;
+  right:0;
+  bottom:0;
+  left:0;
+  height:2px;
+  background:var(--pjds-accent);
+  content:"";
+  transform:scaleX(0);
+  transform-origin:left;
+  animation:stage-tab-progress 6.5s linear forwards;
+}
+/* END: active .expanded-stage-tab timer bar. */
+/* START: .expanded-stage-panel class. */
+.expanded-stage-panel {
+  min-height:170px;
+  padding:clamp(22px,4vw,38px);
+  border:1px solid var(--pjds-border);
+  border-radius:18px;
+  background:linear-gradient(120deg,#0d2239,#0a192b);
+  transition:opacity .18s ease,transform .18s ease;
+}
+/* END: .expanded-stage-panel class. */
+/* START: transitioning .expanded-stage-panel state. */
+.expanded-stage-panel.is-transitioning { opacity:0; transform:translateY(8px); }
+/* END: transitioning .expanded-stage-panel state. */
+/* START: .expanded-stage-panel heading. */
+.expanded-stage-panel h3 { margin:.7rem 0; font-size:clamp(22px,3vw,32px); }
+/* END: .expanded-stage-panel heading. */
+/* START: .expanded-stage-panel paragraph. */
+.expanded-stage-panel p { max-width:650px; color:var(--pjds-text-muted); }
+/* END: .expanded-stage-panel paragraph. */
+/* START: stage-tab progress animation. */
+@keyframes stage-tab-progress { to { transform:scaleX(1); } }
+/* END: stage-tab progress animation. */
+/* END: animated startup stage tabs and their timed progress indicator. */
+
+/* START: page turn effect in the interactive ProJenius magazine viewer. */
+/* START: magazine page perspective. */
+.expanded-magazine figure { perspective:1400px; }
+/* END: magazine page perspective. */
+/* START: magazine viewer image base state. */
+.expanded-magazine figure img { transform-origin:center center; backface-visibility:hidden; }
+/* END: magazine viewer image base state. */
+/* START: forward magazine page turn. */
+.expanded-magazine figure img.magazine-turn-next { animation:magazine-page-next .44s cubic-bezier(.2,.7,.2,1); }
+/* END: forward magazine page turn. */
+/* START: backward magazine page turn. */
+.expanded-magazine figure img.magazine-turn-prev { animation:magazine-page-prev .44s cubic-bezier(.2,.7,.2,1); }
+/* END: backward magazine page turn. */
+/* START: forward magazine page animation. */
+@keyframes magazine-page-next {
+  0% { opacity:1; transform:rotateY(0) translateX(0); box-shadow:0 20px 52px #0005; }
+  48% { opacity:.35; transform:rotateY(-18deg) translateX(-14px); box-shadow:-18px 16px 40px #0008; }
+  100% { opacity:1; transform:rotateY(0) translateX(0); box-shadow:0 20px 52px #0005; }
+}
+/* END: forward magazine page animation. */
+/* START: backward magazine page animation. */
+@keyframes magazine-page-prev {
+  0% { opacity:1; transform:rotateY(0) translateX(0); box-shadow:0 20px 52px #0005; }
+  48% { opacity:.35; transform:rotateY(18deg) translateX(14px); box-shadow:18px 16px 40px #0008; }
+  100% { opacity:1; transform:rotateY(0) translateX(0); box-shadow:0 20px 52px #0005; }
+}
+/* END: backward magazine page animation. */
+/* END: page turn effect in the interactive ProJenius magazine viewer. */
+
+/* START: compact layout for startup tabs on mobile and reduced-motion settings. */
+@media(max-width:760px) {
+  /* START: horizontally scrollable startup tabs on small screens. */
+  .expanded-stage-tabs { display:flex; overflow-x:auto; padding-bottom:5px; scrollbar-width:thin; }
+  /* END: horizontally scrollable startup tabs on small screens. */
+  /* START: compact startup stage tab width on small screens. */
+  .expanded-stage-tab { flex:0 0 auto; min-width:145px; }
+  /* END: compact startup stage tab width on small screens. */
+}
+@media(prefers-reduced-motion:reduce) {
+  /* START: respect reduced-motion preferences in animated sections. */
+  .expanded-stage-tab,.expanded-stage-panel,.expanded-magazine figure img { transition:none; animation:none!important; }
+  /* END: respect reduced-motion preferences in animated sections. */
+}
+/* END: compact layout for startup tabs on mobile and reduced-motion settings. */
