@@ -27,6 +27,41 @@ navigation?.querySelectorAll('a').forEach(link => {
     menuButton?.setAttribute('aria-expanded', 'false');
   });
 });
+// START: show the navbar for five seconds after upward scrolling.
+const scrollHeader = document.querySelector('.site-header');
+let navbarHideTimer = null;
+let previousScrollY = window.scrollY;
+
+function showNavbarForFiveSeconds() {
+  if (!scrollHeader) return;
+  window.clearTimeout(navbarHideTimer);
+  scrollHeader.classList.remove('nav-hidden');
+  scrollHeader.classList.add('nav-shown');
+  navbarHideTimer = window.setTimeout(() => {
+    if (window.scrollY > 2 && !navigation?.classList.contains('open')) {
+      scrollHeader.classList.remove('nav-shown');
+      scrollHeader.classList.add('nav-hidden');
+    }
+  }, 5000);
+}
+
+window.addEventListener('scroll', () => {
+  if (!scrollHeader) return;
+  const currentScrollY = window.scrollY;
+  if (currentScrollY <= 2) {
+    window.clearTimeout(navbarHideTimer);
+    scrollHeader.classList.remove('nav-hidden');
+    scrollHeader.classList.add('nav-shown');
+  } else if (currentScrollY < previousScrollY - 2) {
+    showNavbarForFiveSeconds();
+  } else if (currentScrollY > previousScrollY + 2 && !navigation?.classList.contains('open')) {
+    window.clearTimeout(navbarHideTimer);
+    scrollHeader.classList.remove('nav-shown');
+    scrollHeader.classList.add('nav-hidden');
+  }
+  previousScrollY = currentScrollY;
+}, {passive:true});
+// END: show the navbar for five seconds after upward scrolling.
 const products = [
   {
     category: 'SMARTER AGRICULTURE',

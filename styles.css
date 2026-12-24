@@ -4562,3 +4562,45 @@ body {
   }
 }
 /* END: small-screen magazine controls. */
+
+/* START: live ProJenius navy and cyan scroll navbar. */
+.site-header {
+  position:sticky;
+  top:0;
+  z-index:50;
+  background:rgba(7,20,38,.97);
+  border-bottom:1px solid #20c8f52e;
+  -webkit-backdrop-filter:blur(14px);
+  backdrop-filter:blur(14px);
+  transition:top .28s cubic-bezier(.22,1,.36,1),background-color .2s ease;
+}
+.site-header.nav-hidden {
+  top:-130px;
+}
+.site-header.nav-shown {
+  top:0;
+}
+.site-header .navigation a,
+.site-header .nav-dropdown__toggle {
+  color:#a0b3c6;
+}
+.site-header .navigation a:hover,
+.site-header .navigation a:focus-visible,
+.site-header .navigation a.active,
+.site-header .nav-dropdown__toggle:hover,
+.site-header .nav-dropdown__toggle:focus-visible {
+  color:#20c8f5;
+}
+.site-header .nav-dropdown__menu {
+  border-color:#20c8f559;
+  background:#0c2340;
+}
+/* END: live ProJenius navy and cyan scroll navbar. */
+
+/* START: reduced-motion navbar fallback. */
+@media(prefers-reduced-motion:reduce) {
+  .site-header {
+    transition:none;
+  }
+}
+/* END: reduced-motion navbar fallback. */
