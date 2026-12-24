@@ -4623,3 +4623,111 @@ body {
   background-color:#0c2340;
 }
 /* END: continuous navy page background at the hero, footer, and scroll edges. */
+
+/* START: original-style reveal motion for sections and cards. */
+.page-motion-ready [data-reveal] {
+  opacity:0;
+  transform:translate3d(0,18px,0);
+  transition:opacity .58s cubic-bezier(.2,.7,.2,1),transform .58s cubic-bezier(.2,.7,.2,1);
+  transition-delay:var(--page-reveal-delay,0ms);
+  will-change:opacity,transform;
+}
+.page-motion-ready [data-reveal][data-revealed="true"] {
+  opacity:1;
+  transform:translate3d(0,0,0);
+}
+/* END: original-style reveal motion for sections and cards. */
+
+/* START: animated homepage hero photos and carousel controls. */
+.hero-photo {
+  transition:opacity .18s ease,transform .25s ease;
+}
+.hero-photo--changing {
+  opacity:.35;
+  transform:scale(1.015);
+}
+.hero-photo-controls {
+  position:absolute;
+  z-index:5;
+  right:18px;
+  bottom:55px;
+  display:flex;
+  align-items:center;
+  gap:7px;
+  padding:5px 8px;
+  border:1px solid #20c8f559;
+  border-radius:999px;
+  background:#071426e8;
+  backdrop-filter:blur(8px);
+}
+.hero-photo-controls__dot {
+  width:7px;
+  height:7px;
+  padding:0;
+  border:0;
+  border-radius:50%;
+  background:#a0b3c6;
+  opacity:.5;
+  cursor:pointer;
+  transition:width .2s ease,opacity .2s ease,background-color .2s ease;
+}
+.hero-photo-controls__dot.is-active {
+  width:20px;
+  border-radius:999px;
+  background:#20c8f5;
+  opacity:1;
+}
+.hero-photo-controls__arrow {
+  display:grid;
+  width:26px;
+  height:26px;
+  padding:0;
+  place-items:center;
+  border:1px solid #20c8f52e;
+  border-radius:50%;
+  background:#0c2340;
+  color:#fff;
+  font-size:19px;
+  line-height:1;
+  cursor:pointer;
+  transition:background-color .16s ease,color .16s ease,transform .16s ease;
+}
+.hero-photo-controls__arrow:hover {
+  transform:scale(1.08);
+  background:#20c8f5;
+  color:#071426;
+}
+/* END: animated homepage hero photos and carousel controls. */
+
+/* START: ProJenius page card hover motion. */
+.expanded-card,.inner-services article,.contact-details article,
+.learning-list>a,.expanded-gallery__item {
+  transition:transform .24s cubic-bezier(.2,.7,.2,1),box-shadow .24s ease,border-color .24s ease,background-color .24s ease;
+}
+.expanded-card:hover,.inner-services article:hover,.contact-details article:hover,
+.learning-list>a:hover {
+  transform:translateY(-4px);
+  box-shadow:0 16px 36px #03081038;
+}
+.expanded-card>img,.expanded-hero__media img,.about-photo {
+  transition:transform .45s cubic-bezier(.2,.7,.2,1);
+}
+.expanded-card:hover>img,.expanded-hero__media:hover img,.about-photo:hover {
+  transform:scale(1.025);
+}
+/* END: ProJenius page card hover motion. */
+
+/* START: reduced-motion behavior for reveal and carousel transitions. */
+@media(prefers-reduced-motion:reduce) {
+  .page-motion-ready [data-reveal] {
+    opacity:1;
+    transform:none;
+    transition:none;
+  }
+  .hero-photo,.hero-photo-controls__dot,.hero-photo-controls__arrow,
+  .expanded-card,.inner-services article,.contact-details article,
+  .learning-list>a,.expanded-gallery__item {
+    transition:none;
+  }
+}
+/* END: reduced-motion behavior for reveal and carousel transitions. */

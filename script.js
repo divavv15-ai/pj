@@ -62,6 +62,38 @@ window.addEventListener('scroll', () => {
   previousScrollY = currentScrollY;
 }, {passive:true});
 // END: show the navbar for five seconds after upward scrolling.
+// START: ProJenius-style reveal-on-scroll motion across page sections and cards.
+function initializePageRevealMotion() {
+  const prefersReducedMotion = window.matchMedia?.('(prefers-reduced-motion: reduce)').matches;
+  const revealSelector = '.hero-copy,.hero-art,.hero-proof,.section-heading,.intro-copy,.inner-page > section,.expanded-hero__copy,.expanded-hero__media,.expanded-intro,.expanded-section,.expanded-card,.expanded-steps li,.inner-services article,.learning-list>a,.contact-details article,.update-card,.recognition-card,.page-hero-mark';
+  const revealItems = [...document.querySelectorAll(revealSelector)];
+  revealItems.forEach((item, index) => {
+    item.dataset.reveal = '';
+    const siblings = item.parentElement ? [...item.parentElement.querySelectorAll(revealSelector)].filter(node => node.parentElement === item.parentElement) : [];
+    item.style.setProperty('--page-reveal-delay', `${Math.min(siblings.indexOf(item), 4) * 70}ms`);
+  });
+  if (prefersReducedMotion) {
+    revealItems.forEach(item => { item.dataset.revealed = 'true'; });
+    return;
+  }
+  document.documentElement.classList.add('page-motion-ready');
+  if (!('IntersectionObserver' in window)) {
+    revealItems.forEach(item => { item.dataset.revealed = 'true'; });
+    return;
+  }
+  const observer = new IntersectionObserver(entries => {
+    entries.forEach(entry => {
+      if (entry.isIntersecting && (entry.intersectionRatio >= .15 || entry.intersectionRect.height >= 160)) {
+        entry.target.dataset.revealed = 'true';
+      } else if (!entry.isIntersecting) {
+        delete entry.target.dataset.revealed;
+      }
+    });
+  }, {threshold:[0,.15,.3],rootMargin:'0px 0px -6% 0px'});
+  revealItems.forEach(item => observer.observe(item));
+}
+initializePageRevealMotion();
+// END: ProJenius-style reveal-on-scroll motion across page sections and cards.
 const products = [
   {
     category: 'SMARTER AGRICULTURE',
@@ -96,6 +128,80 @@ document.querySelectorAll('.slider-arrow').forEach(button => {
   });
 });
 
+// START: homepage hero image carousel with pause-on-hover and manual controls.
+function initializeHomeHeroCarousel() {
+  const hero = document.querySelector('.hero-image');
+  const image = hero?.querySelector('.hero-photo');
+  if (!hero || !image) return;
+  const slides = [
+    {src:'assets/projenius/HomeHero_1-plYQBgZB.webp',alt:'ProJenius innovation workspace and product design wall',caption:'Ideas take shape in the studio.'},
+    {src:'assets/projenius/HomeHero_2-B0OuWm2W.webp',alt:'ProJenius team at a product innovation event',caption:'People and ideas move forward together.'},
+    {src:'assets/projenius/HomeHero_3-DlzngEHb.webp',alt:'Students and mentors working together on a technology prototype',caption:'From concept to creation.'},
+    {src:'assets/projenius/HomeHero_4-BZCEDUTw.webp',alt:'ProJenius product prototype at an engineering exhibition',caption:'Engineering real-world solutions.'},
+    {src:'assets/projenius/HomeHero_5-BpXJkoba.webp',alt:'ProJenius mentors reviewing a practical product idea',caption:'Working toward a useful product.'}
+  ];
+  let currentSlide = Math.max(0, slides.findIndex(slide => image.getAttribute('src')?.endsWith(slide.src.split('/').pop())));
+  const captionCount = hero.querySelector('.image-caption span');
+  const captionTitle = hero.querySelector('.image-caption strong');
+  const controls = document.createElement('div');
+  controls.className = 'hero-photo-controls';
+  controls.setAttribute('aria-label', 'Homepage photo carousel');
+  const previous = document.createElement('button');
+  previous.type = 'button';
+  previous.className = 'hero-photo-controls__arrow';
+  previous.setAttribute('aria-label', 'Previous homepage photo');
+  previous.textContent = '‹';
+  const dots = slides.map((slide, index) => {
+    const button = document.createElement('button');
+    button.type = 'button';
+    button.className = 'hero-photo-controls__dot';
+    button.setAttribute('aria-label', `Show photo ${index + 1}: ${slide.alt}`);
+    button.addEventListener('click', () => showSlide(index));
+    controls.append(button);
+    return button;
+  });
+  const next = document.createElement('button');
+  next.type = 'button';
+  next.className = 'hero-photo-controls__arrow';
+  next.setAttribute('aria-label', 'Next homepage photo');
+  next.textContent = '›';
+  controls.prepend(previous);
+  controls.append(next);
+  hero.append(controls);
+  function showSlide(index) {
+    currentSlide = (index + slides.length) % slides.length;
+    image.classList.add('hero-photo--changing');
+    window.setTimeout(() => {
+      image.src = slides[currentSlide].src;
+      image.alt = slides[currentSlide].alt;
+      if (captionCount) captionCount.textContent = `${String(currentSlide + 1).padStart(2, '0')} — 05`;
+      if (captionTitle) captionTitle.textContent = slides[currentSlide].caption;
+      image.classList.remove('hero-photo--changing');
+    }, 160);
+    dots.forEach((dot, dotIndex) => {
+      dot.classList.toggle('is-active', dotIndex === currentSlide);
+      dot.setAttribute('aria-current', dotIndex === currentSlide ? 'true' : 'false');
+    });
+  }
+  previous.addEventListener('click', () => showSlide(currentSlide - 1));
+  next.addEventListener('click', () => showSlide(currentSlide + 1));
+  showSlide(currentSlide);
+  let autoplay = null;
+  const reducedMotion = window.matchMedia?.('(prefers-reduced-motion: reduce)').matches;
+  const startAutoplay = () => {
+    if (reducedMotion || autoplay || document.hidden) return;
+    autoplay = window.setInterval(() => showSlide(currentSlide + 1), 5600);
+  };
+  const stopAutoplay = () => { window.clearInterval(autoplay); autoplay = null; };
+  hero.addEventListener('mouseenter', stopAutoplay);
+  hero.addEventListener('mouseleave', startAutoplay);
+  hero.addEventListener('focusin', stopAutoplay);
+  hero.addEventListener('focusout', startAutoplay);
+  document.addEventListener('visibilitychange', () => document.hidden ? stopAutoplay() : startAutoplay());
+  startAutoplay();
+}
+initializeHomeHeroCarousel();
+// END: homepage hero image carousel with pause-on-hover and manual controls.
 // Reveals only highlighted heading phrases when they enter the viewport.
 function revealHighlightedLine(line) {
   if (line.dataset.revealComplete) return;
